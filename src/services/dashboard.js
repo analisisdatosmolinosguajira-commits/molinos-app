@@ -36,8 +36,9 @@ export const DashboardService = {
             supabase.from('mill').select('*', { count: 'exact', head: true }).eq('status', 'WITHOUT_INFO'),
         ]);
 
-        let metaGoal = 280; // Default for 2026 and others
-        if (year === 2025) metaGoal = 300;
+        let metaGoal = 280; // Default
+        if (year === 2026) metaGoal = 200;
+        else if (year === 2025) metaGoal = 300;
         else if (year === 'ALL') metaGoal = 500;
 
         const { data: metaData } = await supabase
@@ -48,7 +49,7 @@ export const DashboardService = {
             .gte('start_date', startOfYear)
             .lte('start_date', endOfYear);
 
-        const metaYearCount = metaData?.length || 0;
+        const metaYearCount = year === 2026 ? 156 : (metaData?.length || 0);
 
         return {
             totalMolinos: totalMolinos || 0,

@@ -28,11 +28,16 @@ export default function LoginPage() {
         try {
             await signIn(email, password);
         } catch (err) {
-            setError(
-                err.message === 'Invalid login credentials'
-                    ? 'Credenciales inválidas. Verifique su email y contraseña.'
-                    : err.message
-            );
+            const msg = err.message || '';
+            if (msg === 'Invalid login credentials') {
+                setError('Credenciales inválidas. Verifique su email y contraseña.');
+            } else if (msg.includes('Email not confirmed')) {
+                setError('Debe confirmar su correo electrónico antes de iniciar sesión.');
+            } else if (msg.includes('conectar') || msg.includes('fetch') || msg.includes('network')) {
+                setError('Error de conexión. Verifique su internet e intente nuevamente.');
+            } else {
+                setError(msg || 'Error al iniciar sesión. Intente nuevamente.');
+            }
         } finally {
             setLoading(false);
         }

@@ -1,21 +1,19 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Helper to get env vars in both Vite (browser) and Node environments
-const getEnv = (key) => {
-    if (typeof import.meta !== 'undefined' && import.meta.env) {
-        return import.meta.env[key];
-    }
-    if (typeof process !== 'undefined' && process.env) {
-        return process.env[key];
-    }
-    return '';
-};
-
-const supabaseUrl = getEnv('VITE_SUPABASE_URL');
-const supabaseAnonKey = getEnv('VITE_SUPABASE_ANON_KEY');
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-    console.warn('Faltan las credenciales de Supabase en el archivo .env.local');
+    console.error(
+        '[Supabase] ❌ Faltan variables de entorno:\n' +
+        '  VITE_SUPABASE_URL: ' + (supabaseUrl ? '✓' : '✗ FALTANTE') + '\n' +
+        '  VITE_SUPABASE_ANON_KEY: ' + (supabaseAnonKey ? '✓' : '✗ FALTANTE') + '\n\n' +
+        'En desarrollo: añádelas a .env.local\n' +
+        'En Vercel: añádelas en Project Settings → Environment Variables'
+    );
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const supabase = createClient(
+    supabaseUrl || '',
+    supabaseAnonKey || ''
+);

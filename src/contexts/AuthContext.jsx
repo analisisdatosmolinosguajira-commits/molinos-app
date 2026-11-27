@@ -49,14 +49,14 @@ export function AuthProvider({ children }) {
             }
         );
 
-        // Safety fallback: if onAuthStateChange never fires (network issues),
-        // stop loading after 20 seconds so the user can at least see the login page
+        // Safety fallback: if onAuthStateChange never fires (network/config issues),
+        // stop loading after 8 seconds so the user can at least see the login page
         const safetyTimer = setTimeout(() => {
-            if (mounted && loading) {
-                console.warn('[Auth] Safety timeout — stopping loading spinner');
+            if (mounted) {
+                console.warn('[Auth] Safety timeout — stopping loading spinner. Posible problema de conexión o configuración.');
                 setLoading(false);
             }
-        }, 20000);
+        }, 8000);
 
         return () => {
             mounted = false;
@@ -98,9 +98,17 @@ export function AuthProvider({ children }) {
     };
 
     const signIn = async (email, password) => {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        return data;
+        try {
+            const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+            if (error) throw error;
+            return data;
+        } catch (err) {
+            // Re-lanza con mensajes más descriptivos según el tipo de error
+            if (err.message?.includes('fetch') || err.message?.includes('network') || err.message?.includes('Failed to fetch')) {
+                throw new Error('No se pudo conectar al servidor. Verifique su conexión a internet.');
+            }
+            throw err;
+        }
     };
 
     const signOut = async () => {

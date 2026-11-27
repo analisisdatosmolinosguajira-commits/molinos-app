@@ -281,148 +281,87 @@ export default function DashboardPage() {
 
             {/* Social & Productive Stats Cards */}
             {selectedYear === 'ALL' ? (
-                /* ── HISTÓRICO GLOBAL: tabla estática de impacto por municipio ── */
-                <div className="bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-2xl p-6 shadow-sm text-white relative overflow-hidden">
-                    <div className="absolute -right-10 -top-10 w-48 h-48 bg-white/10 rounded-full blur-3xl" />
-                    <div className="flex items-center gap-3 mb-5">
-                        <div className="p-2 bg-white/20 rounded-xl backdrop-blur-sm">
-                            <Users size={20} className="text-white" />
-                        </div>
-                        <div>
-                            <h3 className="font-bold text-lg leading-tight">Impacto del Proyecto Molinos</h3>
-                            <p className="text-white/70 text-xs">Vigencia 2024 – 2026</p>
+                <SocialImpactPurpleCard config={SOCIAL_IMPACT_BY_YEAR.ALL} />
+            ) : selectedYear === 2026 ? (
+                <div className="space-y-6">
+                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                        <SocialImpactPurpleCard config={SOCIAL_IMPACT_BY_YEAR[2026]} />
+
+                        {/* Ubicación Territorial de las Visitas 2026 — Tabla 1 */}
+                        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col">
+                            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-2 bg-brand-50 rounded-xl">
+                                        <MapPin size={20} className="text-brand-600" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold text-lg text-slate-800 leading-tight">Ubicación Territorial de las Visitas 2026</h3>
+                                        <p className="text-xs text-slate-400">Fuente: matriz de comunidades visitadas</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-2 text-xs">
+                                    <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">200 visitas</span>
+                                    <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">156 interv.</span>
+                                    <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 font-semibold">44 pend.</span>
+                                </div>
+                            </div>
+
+                            <div className="overflow-x-auto flex-1">
+                                <table className="w-full text-sm">
+                                    <thead>
+                                        <tr className="bg-slate-800 text-white">
+                                            <th className="text-left py-2.5 px-3 font-semibold text-xs rounded-tl-lg">Municipio</th>
+                                            <th className="text-right py-2.5 px-3 font-semibold text-xs">Visitas y concertadas</th>
+                                            <th className="text-right py-2.5 px-3 font-semibold text-xs">% de visitas</th>
+                                            <th className="text-right py-2.5 px-3 font-semibold text-xs">Intervenidas</th>
+                                            <th className="text-right py-2.5 px-3 font-semibold text-xs rounded-tr-lg">Pendiente por intervenir</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {[
+                                            { municipio: 'Manaure',     visitas: 104, pct: '52,0 %', pctNum: 52.0, intervenidas: 86, pendientes: 18 },
+                                            { municipio: 'Maicao',      visitas: 41,  pct: '20,5 %', pctNum: 20.5, intervenidas: 30, pendientes: 11 },
+                                            { municipio: 'Riohacha',    visitas: 24,  pct: '12,0 %', pctNum: 12.0, intervenidas: 22, pendientes: 2 },
+                                            { municipio: 'Uribia',      visitas: 17,  pct: '8,5 %',  pctNum: 8.5,  intervenidas: 14, pendientes: 3 },
+                                            { municipio: 'Albania',     visitas: 7,   pct: '3,5 %',  pctNum: 3.5,  intervenidas: 4,  pendientes: 3 },
+                                            { municipio: 'Fonseca',     visitas: 5,   pct: '2,5 %',  pctNum: 2.5,  intervenidas: 0,  pendientes: 5 },
+                                            { municipio: 'Distracción', visitas: 2,   pct: '1,0 %',  pctNum: 1.0,  intervenidas: 0,  pendientes: 2 },
+                                        ].map((row, idx) => (
+                                            <tr key={row.municipio} className={`border-b border-slate-100 ${idx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'} hover:bg-brand-50/30 transition-colors`}>
+                                                <td className="py-2.5 px-3 font-semibold text-slate-700">{row.municipio}</td>
+                                                <td className="py-2.5 px-3 text-right tabular-nums text-slate-700">{row.visitas}</td>
+                                                <td className="py-2.5 px-3 text-right tabular-nums text-slate-600 whitespace-nowrap">
+                                                    <div className="flex items-center justify-end gap-2">
+                                                        <div className="w-10 h-1.5 bg-slate-100 rounded-full overflow-hidden hidden sm:block">
+                                                            <div className="h-full bg-brand-500 rounded-full" style={{ width: `${row.pctNum}%` }} />
+                                                        </div>
+                                                        <span className="whitespace-nowrap">{row.pct}</span>
+                                                    </div>
+                                                </td>
+                                                <td className="py-2.5 px-3 text-right tabular-nums font-medium text-emerald-700">{row.intervenidas}</td>
+                                                <td className="py-2.5 px-3 text-right tabular-nums font-medium text-amber-700">{row.pendientes}</td>
+                                            </tr>
+                                        ))}
+                                        <tr className="bg-slate-100 font-bold text-slate-900">
+                                            <td className="py-2.5 px-3 rounded-bl-lg">Total</td>
+                                            <td className="py-2.5 px-3 text-right tabular-nums">200</td>
+                                            <td className="py-2.5 px-3 text-right tabular-nums">100,0 %</td>
+                                            <td className="py-2.5 px-3 text-right tabular-nums text-emerald-700">156</td>
+                                            <td className="py-2.5 px-3 text-right tabular-nums text-amber-700 rounded-br-lg">44</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-sm">
-                            <thead>
-                                <tr className="border-b border-white/20">
-                                    <th className="text-left py-2 pr-4 text-white/60 font-medium text-xs w-6">#</th>
-                                    <th className="text-left py-2 pr-4 text-white/60 font-medium text-xs">MUNICIPIO</th>
-                                    <th className="text-right py-2 pr-4 text-white/60 font-medium text-xs">COMUNIDADES<br/>IMPACTADAS</th>
-                                    <th className="text-right py-2 pr-4 text-white/60 font-medium text-xs">FAMILIAS<br/>IMPACTADAS</th>
-                                    <th className="text-right py-2 pr-4 text-white/60 font-medium text-xs">HABITANTES<br/>IMPACTADOS</th>
-                                    <th className="text-right py-2 text-white/60 font-medium text-xs">NIÑOS 0–14<br/>IMPACTADOS</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {[
-                                    { municipio: 'MAICAO',   comunidades: 90,  familias: 4445,  habitantes: 19805, ninos: 5353 },
-                                    { municipio: 'MANAURE',  comunidades: 178, familias: 8312,  habitantes: 29910, ninos: 8815 },
-                                    { municipio: 'URIBIA',   comunidades: 42,  familias: 2407,  habitantes: 8340,  ninos: 2576 },
-                                    { municipio: 'RIOHACHA', comunidades: 44,  familias: 3747,  habitantes: 11253, ninos: 4070 },
-                                ].map((row, idx) => (
-                                    <tr key={row.municipio} className="border-b border-white/10 hover:bg-white/5 transition-colors">
-                                        <td className="py-3 pr-4 text-white/50 text-xs">{idx + 1}</td>
-                                        <td className="py-3 pr-4 font-semibold tracking-wide">{row.municipio}</td>
-                                        <td className="py-3 pr-4 text-right tabular-nums">{row.comunidades.toLocaleString('es-CO')}</td>
-                                        <td className="py-3 pr-4 text-right tabular-nums">{row.familias.toLocaleString('es-CO')}</td>
-                                        <td className="py-3 pr-4 text-right tabular-nums">{row.habitantes.toLocaleString('es-CO')}</td>
-                                        <td className="py-3 text-right tabular-nums">{row.ninos.toLocaleString('es-CO')}</td>
-                                    </tr>
-                                ))}
-                                <tr className="bg-white/10 rounded-xl">
-                                    <td className="py-3 pr-4"></td>
-                                    <td className="py-3 pr-4 font-bold text-white text-xs tracking-widest uppercase">Impacto Total</td>
-                                    <td className="py-3 pr-4 text-right font-bold text-white tabular-nums">354</td>
-                                    <td className="py-3 pr-4 text-right font-bold text-white tabular-nums">18.911</td>
-                                    <td className="py-3 pr-4 text-right font-bold text-white tabular-nums">69.308</td>
-                                    <td className="py-3 text-right font-bold text-white tabular-nums">20.814</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+
+                    <ProductiveActivityCard selectedYear={selectedYear} topActivities={socialStats.topActivities} />
                 </div>
             ) : (
-                /* ── AÑO ESPECÍFICO: tarjetas dinámicas desde BD ── */
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="bg-gradient-to-br from-indigo-500 to-indigo-700 rounded-2xl p-6 shadow-sm text-white relative overflow-hidden">
-                        <div className="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="p-2 bg-white/20 rounded-xl backdrop-blur-sm">
-                                <Users size={20} className="text-white" />
-                            </div>
-                            <h3 className="font-bold text-lg">Impacto Social {selectedYear}</h3>
-                        </div>
-                        
-                        <div className="grid grid-cols-3 gap-4 mb-4">
-                            <div className="bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/10">
-                                <p className="text-white/70 text-xs font-medium mb-1">Molinos Intervenidos</p>
-                                <p className="text-2xl font-bold">{socialStats.activeMills}</p>
-                            </div>
-                            <div className="bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/10">
-                                <p className="text-white/70 text-xs font-medium mb-1">Intervenciones</p>
-                                <p className="text-2xl font-bold">{socialStats.interventions}</p>
-                            </div>
-                            <div className="bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/10">
-                                <p className="text-white/70 text-xs font-medium mb-1">Reintervenciones</p>
-                                <p className="text-2xl font-bold">{socialStats.reinterventions}</p>
-                            </div>
-                        </div>
-
-                        <div className="flex gap-6 pt-4 border-t border-white/20">
-                            <div>
-                                <p className="text-white/70 text-xs font-medium">Familias</p>
-                                <p className="text-lg font-bold">{socialStats.families.toLocaleString('es-CO')}</p>
-                            </div>
-                            <div>
-                                <p className="text-white/70 text-xs font-medium">Habitantes</p>
-                                <p className="text-lg font-bold">{socialStats.inhabitants.toLocaleString('es-CO')}</p>
-                            </div>
-                            <div>
-                                <p className="text-white/70 text-xs font-medium">Niños</p>
-                                <p className="text-lg font-bold">{socialStats.children.toLocaleString('es-CO')}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Productive Activity Bar Chart */}
-                    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col">
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="p-2 bg-emerald-50 rounded-xl">
-                                <BarChart2 size={20} className="text-emerald-600" />
-                            </div>
-                            <h3 className="font-bold text-slate-800">Actividad Productiva {selectedYear}</h3>
-                        </div>
-                        <div className="flex-1 flex items-center justify-center">
-                            {socialStats.topActivities.length > 0 ? (
-                                <ResponsiveContainer width="100%" height={220}>
-                                    <BarChart
-                                        data={socialStats.topActivities.map(([name, value]) => ({ name, value }))}
-                                        layout="vertical"
-                                        margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-                                    >
-                                        <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0" />
-                                        <XAxis type="number" hide />
-                                        <YAxis 
-                                            type="category" 
-                                            dataKey="name" 
-                                            axisLine={false} 
-                                            tickLine={false} 
-                                            tick={{ fill: '#64748b', fontSize: 12 }} 
-                                            width={100}
-                                        />
-                                        <Tooltip 
-                                            cursor={{ fill: '#f8fafc' }}
-                                            formatter={(value) => [`${value} molinos`, 'Cantidad']}
-                                            contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                                        />
-                                        <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={16}>
-                                            {socialStats.topActivities.map(([name, value], index) => {
-                                                const COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#64748b'];
-                                                const color = name === 'Sin Información' ? '#cbd5e1' : COLORS[index % COLORS.length];
-                                                return <Cell key={`cell-${index}`} fill={color} />;
-                                            })}
-                                        </Bar>
-                                    </BarChart>
-                                </ResponsiveContainer>
-                            ) : (
-                                <div className="flex items-center justify-center h-full w-full text-slate-400 text-sm">
-                                    No hay datos de actividades productivas.
-                                </div>
-                            )}
-                        </div>
-                    </div>
+                /* ── VIGENCIAS 2024 y 2025 (mismo formato unificado por municipio + gráfica productiva) ── */
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                    <SocialImpactPurpleCard config={SOCIAL_IMPACT_BY_YEAR[selectedYear]} />
+                    <ProductiveActivityCard selectedYear={selectedYear} topActivities={socialStats.topActivities} />
                 </div>
             )}
 
@@ -640,7 +579,247 @@ export default function DashboardPage() {
     );
 }
 
-// ─── Sub-Components ────────────────────────────────
+// ─── Config & Sub-Components ────────────────────────────────
+
+const SOCIAL_IMPACT_BY_YEAR = {
+    ALL: {
+        title: 'Impacto del Proyecto Molinos',
+        subtitle: 'Vigencia 2024 – 2026',
+        showIndex: true,
+        countHeader: 'COMUNIDADES',
+        kpis: [
+            { label: 'Comunidades', value: 354 },
+            { label: 'Familias', value: 18911 },
+            { label: 'Habitantes', value: 69308 },
+            { label: 'Niños 0–14', value: 20814 },
+        ],
+        rows: [
+            { municipio: 'MAICAO',   count: 90,  familias: 4445, habitantes: 19805, ninos: 5353 },
+            { municipio: 'MANAURE',  count: 178, familias: 8312, habitantes: 29910, ninos: 8815 },
+            { municipio: 'URIBIA',   count: 42,  familias: 2407, habitantes: 8340,  ninos: 2576 },
+            { municipio: 'RIOHACHA', count: 44,  familias: 3747, habitantes: 11253, ninos: 4070 },
+        ],
+        total: { count: 354, familias: 18911, habitantes: 69308, ninos: 20814 },
+    },
+    2024: {
+        title: 'Impacto Social 2024',
+        subtitle: 'Fase I del proyecto — Vigencia 2024',
+        showIndex: true,
+        countHeader: 'COMUNIDADES',
+        kpis: [
+            { label: 'Comunidades', value: 24 },
+            { label: 'Familias', value: 2010 },
+            { label: 'Habitantes', value: 14060 },
+            { label: 'Niños 0–14', value: 1761 },
+        ],
+        rows: [
+            { municipio: 'MANAURE',  count: 12, familias: 871, habitantes: 6671, ninos: 569 },
+            { municipio: 'MAICAO',   count: 6,  familias: 617, habitantes: 5559, ninos: 925 },
+            { municipio: 'URIBIA',   count: 3,  familias: 270, habitantes: 860,  ninos: 155 },
+            { municipio: 'RIOHACHA', count: 3,  familias: 252, habitantes: 970,  ninos: 112 },
+        ],
+        total: { count: 24, familias: 2010, habitantes: 14060, ninos: 1761 },
+    },
+    2025: {
+        title: 'Impacto Social 2025',
+        subtitle: 'Vigencia 2025 — Censo comunitario oficial',
+        showIndex: true,
+        countHeader: 'COMUNIDADES',
+        kpis: [
+            { label: 'Comunidades', value: 225 },
+            { label: 'Familias', value: 11718 },
+            { label: 'Habitantes', value: 40956 },
+            { label: 'Niños 0–14', value: 13221 },
+        ],
+        rows: [
+            { municipio: 'MANAURE',  count: 97, familias: 4489, habitantes: 15622, ninos: 5197 },
+            { municipio: 'MAICAO',   count: 50, familias: 2711, habitantes: 10186, ninos: 2791 },
+            { municipio: 'URIBIA',   count: 30, familias: 1773, habitantes: 6565,  ninos: 2033 },
+            { municipio: 'RIOHACHA', count: 48, familias: 2745, habitantes: 8583,  ninos: 3200 },
+        ],
+        total: { count: 225, familias: 11718, habitantes: 40956, ninos: 13221 },
+    },
+    2026: {
+        title: 'Impacto Social 2026',
+        subtitle: 'Población focalizada por municipio y estado de intervención',
+        showIndex: false,
+        showPending: true,
+        countHeader: 'INTERV.',
+        kpis: [
+            { label: 'Intervenciones', value: 156 },
+            { label: 'Pendientes', value: 44, highlight: true },
+            { label: 'Familias', value: 10570 },
+            { label: 'Habitantes', value: 21207 },
+            { label: 'Niños y niñas', value: 5701 },
+        ],
+        rows: [
+            { municipio: 'Manaure',     count: 86, pendientes: 18, familias: 6750, habitantes: 10577, ninos: 3020 },
+            { municipio: 'Maicao',      count: 30, pendientes: 11, familias: 1784, habitantes: 5654,  ninos: 1334 },
+            { municipio: 'Riohacha',    count: 22, pendientes: 2,  familias: 1163, habitantes: 2498,  ninos: 662 },
+            { municipio: 'Uribia',      count: 14, pendientes: 3,  familias: 811,  habitantes: 2260,  ninos: 655 },
+            { municipio: 'Albania',     count: 4,  pendientes: 3,  familias: 62,   habitantes: 218,   ninos: 30 },
+            { municipio: 'Fonseca',     count: 0,  pendientes: 5,  familias: null, habitantes: null,  ninos: null },
+            { municipio: 'Distracción', count: 0,  pendientes: 2,  familias: null, habitantes: null,  ninos: null },
+        ],
+        total: { count: 156, pendientes: 44, familias: 10570, habitantes: 21207, ninos: 5701 },
+    },
+};
+
+function SocialImpactPurpleCard({ config }) {
+    if (!config) return null;
+    const gridCols = config.kpis.length === 5
+        ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'
+        : 'grid-cols-2 sm:grid-cols-4';
+
+    return (
+        <div className="bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-2xl p-6 shadow-sm text-white relative overflow-hidden">
+            <div className="absolute -right-10 -top-10 w-48 h-48 bg-white/10 rounded-full blur-3xl" />
+            <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-white/20 rounded-xl backdrop-blur-sm">
+                    <Users size={20} className="text-white" />
+                </div>
+                <div>
+                    <h3 className="font-bold text-lg leading-tight">{config.title}</h3>
+                    <p className="text-white/75 text-xs">{config.subtitle}</p>
+                </div>
+            </div>
+
+            <div className={`grid ${gridCols} gap-2.5 mb-5`}>
+                {config.kpis.map((kpi) => (
+                    <div
+                        key={kpi.label}
+                        className={`rounded-xl p-2.5 backdrop-blur-sm border ${
+                            kpi.highlight
+                                ? 'bg-amber-400/20 border-amber-300/30'
+                                : 'bg-white/10 border-white/10'
+                        }`}
+                    >
+                        <p className={`text-[11px] font-medium mb-0.5 ${kpi.highlight ? 'text-amber-100' : 'text-white/70'}`}>
+                            {kpi.label}
+                        </p>
+                        <p className={`text-lg font-bold tabular-nums ${kpi.highlight ? 'text-amber-200' : 'text-white'}`}>
+                            {kpi.value.toLocaleString('es-CO')}
+                        </p>
+                    </div>
+                ))}
+            </div>
+
+            <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                    <thead>
+                        <tr className="border-b border-white/20">
+                            {config.showIndex && <th className="text-left py-2 pr-3 text-white/60 font-medium text-xs w-6">#</th>}
+                            <th className="text-left py-2 pr-2 text-white/70 font-medium text-xs">MUNICIPIO</th>
+                            <th className="text-right py-2 px-2 text-white/70 font-medium text-xs">{config.countHeader}</th>
+                            {config.showPending && <th className="text-right py-2 px-2 text-white/70 font-medium text-xs">PEND.</th>}
+                            <th className="text-right py-2 px-2 text-white/70 font-medium text-xs">FAMILIAS</th>
+                            <th className="text-right py-2 px-2 text-white/70 font-medium text-xs">HABITANTES</th>
+                            <th className="text-right py-2 pl-2 text-white/70 font-medium text-xs">NIÑOS Y NIÑAS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {config.rows.map((row, idx) => (
+                            <tr key={row.municipio} className="border-b border-white/10 hover:bg-white/5 transition-colors">
+                                {config.showIndex && <td className="py-2.5 pr-3 text-white/50 text-xs">{idx + 1}</td>}
+                                <td className="py-2.5 pr-2 font-semibold tracking-wide">{row.municipio}</td>
+                                <td className="py-2.5 px-2 text-right tabular-nums">{row.count.toLocaleString('es-CO')}</td>
+                                {config.showPending && (
+                                    <td className="py-2.5 px-2 text-right tabular-nums text-amber-200 font-medium">
+                                        {row.pendientes.toLocaleString('es-CO')}
+                                    </td>
+                                )}
+                                <td className="py-2.5 px-2 text-right tabular-nums">
+                                    {row.familias !== null ? row.familias.toLocaleString('es-CO') : '—'}
+                                </td>
+                                <td className="py-2.5 px-2 text-right tabular-nums">
+                                    {row.habitantes !== null ? row.habitantes.toLocaleString('es-CO') : '—'}
+                                </td>
+                                <td className="py-2.5 pl-2 text-right tabular-nums">
+                                    {row.ninos !== null ? row.ninos.toLocaleString('es-CO') : '—'}
+                                </td>
+                            </tr>
+                        ))}
+                        <tr className="bg-white/15">
+                            {config.showIndex && <td className="py-2.5 pr-3 rounded-l-lg" />}
+                            <td className={`py-2.5 pr-2 font-bold text-white text-xs tracking-wider uppercase ${!config.showIndex ? 'pl-2 rounded-l-lg' : ''}`}>
+                                Impacto Total
+                            </td>
+                            <td className="py-2.5 px-2 text-right font-bold text-white tabular-nums">
+                                {config.total.count.toLocaleString('es-CO')}
+                            </td>
+                            {config.showPending && (
+                                <td className="py-2.5 px-2 text-right font-bold text-amber-200 tabular-nums">
+                                    {config.total.pendientes.toLocaleString('es-CO')}
+                                </td>
+                            )}
+                            <td className="py-2.5 px-2 text-right font-bold text-white tabular-nums">
+                                {config.total.familias.toLocaleString('es-CO')}
+                            </td>
+                            <td className="py-2.5 px-2 text-right font-bold text-white tabular-nums">
+                                {config.total.habitantes.toLocaleString('es-CO')}
+                            </td>
+                            <td className="py-2.5 pl-2 pr-2 text-right font-bold text-white tabular-nums rounded-r-lg">
+                                {config.total.ninos.toLocaleString('es-CO')}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+}
+
+function ProductiveActivityCard({ selectedYear, topActivities }) {
+    const COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#64748b'];
+
+    return (
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col">
+            <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 bg-emerald-50 rounded-xl">
+                    <BarChart2 size={20} className="text-emerald-600" />
+                </div>
+                <h3 className="font-bold text-slate-800">Actividad Productiva {selectedYear}</h3>
+            </div>
+            <div className="flex-1 flex items-center justify-center">
+                {topActivities.length > 0 ? (
+                    <ResponsiveContainer width="100%" height={220}>
+                        <BarChart
+                            data={topActivities.map(([name, value]) => ({ name, value }))}
+                            layout="vertical"
+                            margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+                        >
+                            <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e2e8f0" />
+                            <XAxis type="number" hide />
+                            <YAxis
+                                type="category"
+                                dataKey="name"
+                                axisLine={false}
+                                tickLine={false}
+                                tick={{ fill: '#64748b', fontSize: 12 }}
+                                width={100}
+                            />
+                            <Tooltip
+                                cursor={{ fill: '#f8fafc' }}
+                                formatter={(value) => [`${value} molinos`, 'Cantidad']}
+                                contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                            />
+                            <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={16}>
+                                {topActivities.map(([name], index) => {
+                                    const color = name === 'Sin Información' ? '#cbd5e1' : COLORS[index % COLORS.length];
+                                    return <Cell key={`cell-${index}`} fill={color} />;
+                                })}
+                            </Bar>
+                        </BarChart>
+                    </ResponsiveContainer>
+                ) : (
+                    <div className="flex items-center justify-center h-full w-full text-slate-400 text-sm">
+                        No hay datos de actividades productivas.
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
 
 
 
